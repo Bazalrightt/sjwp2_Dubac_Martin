@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kviz</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 40px;
+        }
+
+        h1 {
+            color: orange;
+        }
+
+        button {
+            display: block;
+            width: 250px;
+            padding: 15px;
+            margin: 15px auto;
+            font-size: 18px;
+            background: orange;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: gold;
+        }
+
+        #pitanje {
+            font-size: 25px;
+            margin: 30px;
+        }
+
+        #rezultat {
+            font-size: 22px;
+            color: gold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🧠 Kviz znanja 🧠</h1>
+
+    <h3 id="broj">Pitanje 1 / 5</h3>
+
+    <p id="pitanje"></p>
+
+    <div id="odgovori"></div>
+
+    <p id="rezultat"></p>
+
+    <script>
+
+        let pitanja = [
+
+            {
+                pitanje: "Koji je glavni grad Hrvatske?",
+                odgovori: ["Split", "Zagreb", "Rijeka"],
+                tocno: "Zagreb"
+            },
+
+            {
+                pitanje: "Koliko je 5 + 5?",
+                odgovori: ["8", "10", "15"],
+                tocno: "10"
+            },
+
+            {
+                pitanje: "Koji je najveći planet?",
+                odgovori: ["Mars", "Zemlja", "Jupiter"],
+                tocno: "Jupiter"
+            },
+
+            {
+                pitanje: "Koja je boja nastala miješanjem plave i žute?",
+                odgovori: ["Zelena", "Crvena", "Ljubičasta"],
+                tocno: "Zelena"
+            },
+
+            {
+                pitanje: "Koliko dana ima tjedan?",
+                odgovori: ["5", "6", "7"],
+                tocno: "7"
+            }
+
+        ];
+
+        let trenutni = 0;
+        let bodovi = 0;
+        let odgovoreno = false;
+
+        function prikaziPitanje() {
+
+            odgovoreno = false;
+
+            if (trenutni >= pitanja.length) {
+
+                document.getElementById("pitanje").textContent =
+                    "Kviz je završen!";
+
+                document.getElementById("broj").textContent = "";
+
+                document.getElementById("odgovori").innerHTML =
+                    "<h2>Točnih odgovora: " + bodovi + " / 5</h2>" +
+                    "<button onclick='novaIgra()'>Nova igra</button>";
+
+                document.getElementById("rezultat").textContent = "";
+
+                return;
+            }
+
+            document.getElementById("broj").textContent =
+                "Pitanje " + (trenutni + 1) + " / 5";
+
+            document.getElementById("pitanje").textContent =
+                pitanja[trenutni].pitanje;
+
+            document.getElementById("rezultat").textContent = "";
+
+            let odgovori = document.getElementById("odgovori");
+
+            odgovori.innerHTML = "";
+
+            for (let i = 0; i < 3; i++) {
+
+                let gumb = document.createElement("button");
+
+                gumb.textContent = pitanja[trenutni].odgovori[i];
+
+                gumb.onclick = function() {
+
+                    provjeriOdgovor(pitanja[trenutni].odgovori[i]);
+
+                };
+
+                odgovori.appendChild(gumb);
+
+            }
+
+        }
+
+        function provjeriOdgovor(odgovor) {
+
+            if (odgovoreno) {
+                return;
+            }
+
+            odgovoreno = true;
+
+            if (odgovor == pitanja[trenutni].tocno) {
+
+                bodovi++;
+
+                document.getElementById("rezultat").textContent =
+                    "Točan odgovor! Bravo!";
+
+            }
+
+            else {
+
+                document.getElementById("rezultat").textContent =
+                    "Netočan odgovor!";
+
+            }
+
+            setTimeout(function() {
+
+                trenutni++;
+
+                prikaziPitanje();
+
+            }, 2000);
+
+        }
+
+        function novaIgra() {
+
+            trenutni = 0;
+
+            bodovi = 0;
+
+            prikaziPitanje();
+
+        }
+
+        prikaziPitanje();
+
+    </script>
+
+</body>
+</html>

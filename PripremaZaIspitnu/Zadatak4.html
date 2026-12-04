@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Digitalni termostat</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 40px;
+        }
+
+        h1 {
+            color: orange;
+        }
+
+        .termostat {
+            background: #333;
+            width: 350px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        #temperatura {
+            font-size: 45px;
+            color: orange;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 8px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background: orange;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: gold;
+        }
+
+        #stanje {
+            font-size: 20px;
+            color: lightgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌡️ Digitalni termostat</h1>
+
+    <div class="termostat">
+
+        <h2>Trenutna temperatura</h2>
+
+        <p id="temperatura">22 °C</p>
+
+        <h2>Zadana temperatura</h2>
+
+        <p id="zadana">22 °C</p>
+
+        <button id="povecaj">+ Povećaj</button>
+
+        <button id="smanji">- Smanji</button>
+
+        <br><br>
+
+        <button id="ukljuci">Uključi</button>
+
+        <button id="iskljuci">Isključi</button>
+
+        <h2>Stanje termostata:</h2>
+
+        <p id="stanje">Isključen</p>
+
+    </div>
+
+    <script>
+
+        // Objekt Termostat
+
+        let Termostat = {
+
+            temperatura: 22,
+
+            zadanaTemperatura: 22,
+
+            ukljucen: false,
+
+            // Metoda za uključivanje
+            ukljuci: function() {
+
+                this.ukljucen = true;
+
+            },
+
+            // Metoda za isključivanje
+            iskljuci: function() {
+
+                this.ukljucen = false;
+
+            },
+
+            // Metoda za povećavanje temperature
+            povecaj: function() {
+
+                if (this.ukljucen) {
+
+                    this.zadanaTemperatura++;
+
+                }
+
+            },
+
+            // Metoda za smanjivanje temperature
+            smanji: function() {
+
+                if (this.ukljucen) {
+
+                    this.zadanaTemperatura--;
+
+                }
+
+            },
+
+            // Metoda za prikaz stanja
+            prikaziStanje: function() {
+
+                if (this.ukljucen) {
+
+                    return "Termostat je uključen";
+
+                } else {
+
+                    return "Termostat je isključen";
+
+                }
+
+            }
+
+        };
+
+
+        // Funkcija za ažuriranje prikaza
+
+        function azurirajPrikaz() {
+
+            document.getElementById("temperatura").textContent =
+                Termostat.temperatura + " °C";
+
+            document.getElementById("zadana").textContent =
+                Termostat.zadanaTemperatura + " °C";
+
+            document.getElementById("stanje").textContent =
+                Termostat.prikaziStanje();
+
+        }
+
+
+        // Povezivanje gumba s metodama
+
+        document.getElementById("ukljuci").addEventListener("click", function() {
+
+            Termostat.ukljuci();
+
+            azurirajPrikaz();
+
+        });
+
+
+        document.getElementById("iskljuci").addEventListener("click", function() {
+
+            Termostat.iskljuci();
+
+            azurirajPrikaz();
+
+        });
+
+
+        document.getElementById("povecaj").addEventListener("click", function() {
+
+            Termostat.povecaj();
+
+            azurirajPrikaz();
+
+        });
+
+
+        document.getElementById("smanji").addEventListener("click", function() {
+
+            Termostat.smanji();
+
+            azurirajPrikaz();
+
+        });
+
+
+        // Početni prikaz
+
+        azurirajPrikaz();
+
+    </script>
+
+</body>
+</html>

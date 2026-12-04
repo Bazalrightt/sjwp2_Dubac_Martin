@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Zvučna ploča</title>
+    <link rel="stylesheet" href="StyleZaPrvi.css">
+</head>
+
+<body>
+
+    <h1>🎵 Zvučna ploča 🎵</h1>
+    <p>Pritisni gumb ili tipku na tipkovnici!</p>
+
+    <div class="ploca">
+        <button onclick="makeSound('w')">🥁 pjevac (W)</button>
+        <button onclick="makeSound('a')">🔔 Zvono (A)</button>
+        <button onclick="makeSound('s')">👏 Pljesak (S)</button>
+        <button onclick="makeSound('d')">🎺 Efekt (D)</button>
+    </div>
+
+    <h2>Pritisnuta tipka:</h2>
+    <p id="pritisnuta">Nijedna</p>  
+
+    <script>
+
+        function makeSound(key) {
+
+            let zvuk;
+
+            switch (key) {
+
+                case "w":
+                    zvuk = new Audio("Pjevač.mp3");
+                    break;
+                case "a":
+                    zvuk = new Audio("bullets.mp3");
+                    break;
+                case "s":
+                    zvuk = new Audio("green.mp3");
+                    break;
+
+                case "d":
+                    zvuk = new Audio("patrik.mp3");
+                    break;
+
+                default:
+                    document.getElementById("pritisnuta").textContent =
+                        "Nema zvuka za tu tipku!";
+                    return;
+            }
+
+            zvuk.play();
+
+            document.getElementById("pritisnuta").textContent =
+                key.toUpperCase();
+        }
+
+        document.addEventListener("keydown", function(event) {
+
+            let tipka = event.key.toLowerCase();
+
+            makeSound(tipka);
+
+        });
+
+    </script>
+
+</body>
+</html>

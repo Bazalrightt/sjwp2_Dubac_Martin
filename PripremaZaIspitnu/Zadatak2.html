@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Reakcija na boju</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 40px;
+        }
+
+        h1 {
+            color: orange;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            background: orange;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #pravokutnik {
+            width: 300px;
+            height: 200px;
+            background: red;
+            margin: 40px auto;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        #rezultat {
+            font-size: 25px;
+            color: gold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>⚡ Test brzine reakcije ⚡</h1>
+
+    <p>Klikni na Pokreni i čekaj da pravokutnik pozeleni!</p>
+
+    <button onclick="pokreni()">Pokreni</button>
+
+    <div id="pravokutnik" onclick="klikni()"></div>
+
+    <h2 id="rezultat">Čekam početak...</h2>
+
+    <h3 id="najbolje">Najbolje vrijeme: --</h3>
+
+    <script>
+
+        let pocetak;
+        let timer;
+        let stanje = "nije_pokrenuto";
+        let najbolje = null;
+
+        function pokreni() {
+
+            clearTimeout(timer);
+
+            stanje = "cekanje";
+
+            document.getElementById("pravokutnik").style.background = "red";
+
+            document.getElementById("rezultat").textContent =
+                "Čekaj da se promijeni boja...";
+
+            let cekanje = Math.floor(Math.random() * 3000) + 2000;
+
+            timer = setTimeout(function() {
+
+                document.getElementById("pravokutnik").style.background =
+                    "green";
+
+                pocetak = Date.now();
+
+                stanje = "spremno";
+
+            }, cekanje);
+        }
+
+        function klikni() {
+
+            if (stanje == "cekanje") {
+
+                clearTimeout(timer);
+
+                stanje = "nije_pokrenuto";
+
+                document.getElementById("rezultat").textContent =
+                    "Prerano! Pokušaj ponovno.";
+
+            }
+
+            else if (stanje == "spremno") {
+
+                let kraj = Date.now();
+
+                let vrijeme = kraj - pocetak;
+
+                document.getElementById("rezultat").textContent =
+                    "Tvoje vrijeme: " + vrijeme + " ms";
+
+                if (najbolje == null || vrijeme < najbolje) {
+
+                    najbolje = vrijeme;
+
+                    document.getElementById("najbolje").textContent =
+                        "Najbolje vrijeme: " + najbolje + " ms";
+
+                }
+
+                stanje = "zavrseno";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
