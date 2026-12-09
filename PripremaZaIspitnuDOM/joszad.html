@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brojač klikova</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 100px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      button {
+        padding: 10px 25px;
+        margin: 5px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      #poruka {
+        color: red;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Brojač klikova</h1>
+
+    <h2 id="broj">0</h2>
+
+    <button id="plus">+</button>
+    <button id="minus">−</button>
+    <button id="reset">Reset</button>
+
+    <p id="poruka"></p>
+
+    <script>
+      // Početna vrijednost broja
+      let broj = 0;
+
+      // Dohvaćanje HTML elemenata
+      const prikazBroja = document.getElementById("broj");
+      const gumbPlus = document.getElementById("plus");
+      const gumbMinus = document.getElementById("minus");
+      const gumbReset = document.getElementById("reset");
+      const poruka = document.getElementById("poruka");
+
+      // Funkcija za ažuriranje prikaza
+      function azurirajPrikaz() {
+        prikazBroja.textContent = broj;
+
+        if (broj < 0) {
+          poruka.textContent = "Broj je negativan!";
+        } else {
+          poruka.textContent = "";
+        }
+      }
+
+      // Povećavanje broja
+      gumbPlus.addEventListener("click", function () {
+        broj++;
+        azurirajPrikaz();
+      });
+
+      // Smanjivanje broja
+      gumbMinus.addEventListener("click", function () {
+        broj--;
+        azurirajPrikaz();
+      });
+
+      // Vraćanje broja na nulu
+      gumbReset.addEventListener("click", function () {
+        broj = 0;
+        azurirajPrikaz();
+      });
+    </script>
+  </body>
+</html>
