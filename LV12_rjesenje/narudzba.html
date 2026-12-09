@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Narudžba majice</title>
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <main class="polje">
+    <h1>Narudžba školske majice</h1>
+    <form action="primljeno.html" method="get">
+      <label for="kupac">Ime i prezime</label>
+      <input type="text" id="kupac" name="ime_prezime" required>
+
+      <label for="kolicina">Količina majica</label>
+      <input type="number" id="kolicina" name="kolicina" min="1" value="1" required>
+
+      <p class="napomena">Cijena jedne majice: 12 €</p>
+
+      <div class="gumbi">
+        
+        <button type="submit" name="akcija" value="posalji_narudzbu">Pošalji narudžbu</button>
+        <button type="submit" name="akcija" value="spremi_nacrt">Spremi nacrt</button>
+      </div>
+
+      <button type="button" id="ukupno">Izračunaj ukupno</button>
+      <p id="rezultat" aria-live="polite"></p>
+      <button type="reset">Vrati početne vrijednosti</button>
+    </form>
+  </main>
+  <script>
+    document.getElementById("ukupno").addEventListener("click", () => {
+      const kolicina = Number(document.getElementById("kolicina").value);
+      const rezultat = document.getElementById("rezultat");
+      if (!Number.isInteger(kolicina) || kolicina < 1) {
+        rezultat.textContent = "Unesite količinu od najmanje 1 majice.";
+        return;
+      }
+      rezultat.textContent = `Ukupno: ${kolicina * 12} €`;
+    });
+  </script>
+</body>
+</html>
