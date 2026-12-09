@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <title>Zadatak 1</title>
+  <style>
+    .istaknuto { background-color: yellow; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2 id="naslov">Moj profil</h2>
+  <img id="slika" src="slika1.jpg" alt="Prva slika" width="200">
+  <p id="opis">Ovo je opis.</p>
+  <p class="stavka">Prva stavka</p>
+  <p class="stavka1">Druga stavka</p>
+  <p class="stavka">Treća stavka</p>
+  <a id="veza" href="https://www.google.com">Google</a>
+
+  <script>
+    // a) naslov: tekst, boja, veličina fonta
+    const naslov = document.getElementById("naslov");
+    naslov.textContent = "Moj mini profil";
+    naslov.style.color = "blue";
+    naslov.style.fontSize = "32px";
+
+    // b) svaka stavka dobiva drugu boju
+    const stavke = document.querySelectorAll(".stavka");
+    const boje = ["red", "green", "purple"];
+    stavke.forEach(function (el, i) {
+      el.style.color = boje[i];
+
+    }
+)
+const stavka1 = document.querySelector(".stavka1");
+stavka1.style.color = "cyan";
+
+    // c) slika: src i alt
+    const slika = document.getElementById("slika");
+    slika.setAttribute("src", "slika2.jpg");
+    slika.setAttribute("alt", "Druga slika");
+
+    // d) poveznica: href i tekst
+    const veza = document.getElementById("veza");
+    veza.setAttribute("href", "https://www.wikipedia.org");
+    veza.textContent = "Wikipedia";
+
+    // e) opis: pozadina, padding, poravnanje
+    const opis = document.getElementById("opis");
+    opis.style.backgroundColor = "lightgray";
+    opis.style.padding = "10px";
+    opis.style.textAlign = "center";
+  </script>
+
+</body>
+</html>
